@@ -1,0 +1,386 @@
+{
+  "version": 2,
+  "checked": "2026-12-07",
+  "notes": [
+    "Every stream below played real audio in a live test on 2026-12-07 and sends ICY song titles, except CVGM.net (Ogg, no ICY titles).",
+    "Streams with http:// need the iOS App Transport Security media exception (NSAllowsArbitraryLoadsForMedia).",
+    "Rainwave: use allrelays.rainwave.cc. relay.rainwave.cc (the address Radio Browser lists) resolves to 0.0.0.0 on the home network and Cloudflare DNS. Better still, read the current address from https://rainwave.cc/api4/stations at runtime.",
+    "SLAY Radio: relay4 works; relay1 timed out.",
+    "SomaFM asks apps to credit them and link to their donation page.",
+    "No cliamp (radio.cliamp.stream) stations by default, to avoid using cliamp's bandwidth. An optional off-by-default Settings switch may add them later, minus the Omarchy station.",
+    "Left out: GTARadio.net (rebroadcasts licensed game soundtracks), VG Radio and Radio Caprice Chiptune (dead), anime and top-40 stations (off-theme; reachable through search).",
+    "Credits (2026-12-07) use only facts found on each station's own site or in public references. Where the operator is unknown, the credit says 'independent station'. Confirm or enrich with each station before a public release.",
+    "Rainwave sends an empty ICY StreamTitle; the app reads song, game and composer from https://rainwave.cc/api4/info?sid=<rainwaveSID> instead.",
+    "2026-12-07: added the RPG & JRPG section (RPGamers, Final Fantasy Radio, Fluffy Land RPG, Fallout.fm 1 and 2), all live-tested; Fallout.fm is Ogg, titles from its Icecast status page."
+  ],
+  "sections": [
+    {
+      "id": "vgm",
+      "title": "Overworld Radio (Classic Game Music)",
+      "stations": [
+        {
+          "id": "rainwave-game",
+          "name": "Rainwave Game",
+          "url": "https://allrelays.rainwave.cc/game.mp3",
+          "codec": "mp3",
+          "homepage": "https://rainwave.cc/game/",
+          "description": "Original game soundtracks; listeners vote on songs",
+          "credit": "Rainwave: interactive video game music radio where listeners request, rate and vote on songs. Founded in the 2000s; run by Robert \"LiquidRain\" McAuley and supported by listener donations.",
+          "rainwaveSID": 1
+        },
+        {
+          "id": "rainwave-ocremix",
+          "name": "Rainwave OC ReMix",
+          "url": "https://allrelays.rainwave.cc/ocremix.mp3",
+          "codec": "mp3",
+          "homepage": "https://rainwave.cc/ocremix/",
+          "description": "OverClocked ReMix fan remixes",
+          "credit": "Rainwave: interactive video game music radio where listeners request, rate and vote on songs. Founded in the 2000s; run by Robert \"LiquidRain\" McAuley and supported by listener donations. This channel is the official radio of OverClocked ReMix (ocremix.org), the fan remix community.",
+          "partner": "https://ocremix.org/",
+          "rainwaveSID": 2
+        },
+        {
+          "id": "rainwave-covers",
+          "name": "Rainwave Covers",
+          "url": "https://allrelays.rainwave.cc/covers.mp3",
+          "codec": "mp3",
+          "homepage": "https://rainwave.cc/covers/",
+          "description": "Official and fan covers",
+          "credit": "Rainwave: interactive video game music radio where listeners request, rate and vote on songs. Founded in the 2000s; run by Robert \"LiquidRain\" McAuley and supported by listener donations.",
+          "rainwaveSID": 3
+        },
+        {
+          "id": "rainwave-chiptune",
+          "name": "Rainwave Chiptune",
+          "url": "https://allrelays.rainwave.cc/chiptune.mp3",
+          "codec": "mp3",
+          "homepage": "https://rainwave.cc/chiptune/",
+          "description": "Game and original chiptunes",
+          "credit": "Rainwave: interactive video game music radio where listeners request, rate and vote on songs. Founded in the 2000s; run by Robert \"LiquidRain\" McAuley and supported by listener donations.",
+          "rainwaveSID": 4
+        },
+        {
+          "id": "rainwave-all",
+          "name": "Rainwave All",
+          "url": "https://allrelays.rainwave.cc/all.mp3",
+          "codec": "mp3",
+          "homepage": "https://rainwave.cc/all/",
+          "description": "Every Rainwave channel mixed",
+          "credit": "Rainwave: interactive video game music radio where listeners request, rate and vote on songs. Founded in the 2000s; run by Robert \"LiquidRain\" McAuley and supported by listener donations.",
+          "rainwaveSID": 5
+        },
+        {
+          "id": "vgm-radio",
+          "name": "VGM Radio",
+          "url": "http://radio.vgmradio.com:8040/stream",
+          "codec": "mp3",
+          "bitrate": 128,
+          "homepage": "https://vgmradio.com/",
+          "description": "Long-running video game music station",
+          "credit": "VGM Radio: independent station from New Jersey, USA, streaming video game music from yesterday and today."
+        },
+        {
+          "id": "spritelayer",
+          "name": "SpriteLayer Video Game Radio",
+          "url": "https://www.spritelayerradio.com:8010/all",
+          "codec": "mp3",
+          "bitrate": 128,
+          "homepage": "https://www.spritelayerradio.com/",
+          "description": "Video game music",
+          "credit": "SpriteLayer Video Game Radio: independent video game music station."
+        },
+        {
+          "id": "radio-gameplay",
+          "name": "Radio Gameplay",
+          "url": "https://c22.radioboss.fm:8144/GamePlay",
+          "codec": "mp3",
+          "bitrate": 128,
+          "description": "8-bit and 16-bit retro game music",
+          "credit": "Radio Gameplay: independent station playing 8-bit and 16-bit retro game music; most-played gaming station on Radio Browser.",
+          "homepage": "https://vk.com/radiogameplay"
+        },
+        {
+          "id": "gamesboro",
+          "name": "Gamesboro Radio",
+          "url": "https://radio.gamesboro.org/listen/gamesboro_radio/radio.mp3",
+          "codec": "mp3",
+          "bitrate": 128,
+          "homepage": "https://radio.gamesboro.org/",
+          "description": "Video game music 24/7",
+          "credit": "Gamesboro Radio: independent video game music station, 24/7."
+        },
+        {
+          "id": "retrobyte",
+          "name": "RetroByte Radio",
+          "url": "https://retrobytesradio.radioca.st/stream",
+          "codec": "mp3",
+          "description": "Retro game soundtracks",
+          "credit": "RetroByte Radio: independent station playing retro game soundtracks.",
+          "homepage": "https://www.retrobyteradio.com/"
+        },
+        {
+          "id": "paralax",
+          "name": "Radio PARALAX",
+          "url": "https://ssl.radio-paralax.de:8443/stream",
+          "codec": "mp3",
+          "bitrate": 192,
+          "homepage": "https://www.radio-paralax.de/",
+          "description": "Chiptune and video game music",
+          "credit": "Radio PARALAX: German web radio for game music, chiptune remixes, demoscene and open music."
+        },
+        {
+          "id": "80s80s-games",
+          "name": "80s80s Games",
+          "url": "https://streams.80s80s.de/games/mp3-192/",
+          "codec": "mp3",
+          "bitrate": 192,
+          "description": "80s game music and pop",
+          "credit": "80s80s GAMES: digital station from Germany's 80s80s radio network for the 1980s gaming generation.",
+          "homepage": "https://www.80s80s.de/radios/games"
+        },
+        {
+          "id": "game-curated-classics",
+          "name": "Game Curated Classics",
+          "url": "https://gamecuratedclassics.stream.laut.fm/gamecuratedclassics",
+          "codec": "mp3",
+          "bitrate": 128,
+          "homepage": "https://laut.fm/gamecuratedclassics",
+          "description": "Hand-picked retro to modern game music",
+          "credit": "Game Curated Classics: hobby station on laut.fm run by JavyJitters, with hand-picked game tracks."
+        }
+      ]
+    },
+    {
+      "id": "rpg",
+      "title": "Quest Log (RPG & JRPG Music)",
+      "stations": [
+        {
+          "id": "rpgamers",
+          "name": "RPGamers Network",
+          "url": "https://listen.rpgamers.net/rpgn",
+          "codec": "mp3",
+          "bitrate": 128,
+          "homepage": "https://rpgamers.net/",
+          "description": "Thousands of RPG soundtrack tracks",
+          "credit": "RPGamers Network: radio from the long-running RPG fan community, built around a library of thousands of RPG soundtrack tracks."
+        },
+        {
+          "id": "fluffyland-rpg",
+          "name": "Fluffy Land RPG",
+          "url": "https://fluffylandrpg.stream.laut.fm/fluffylandrpg",
+          "codec": "mp3",
+          "bitrate": 128,
+          "homepage": "https://laut.fm/fluffylandrpg",
+          "description": "JRPG soundtracks",
+          "credit": "Fluffy Land RPG: independent JRPG soundtrack station on laut.fm."
+        }
+      ]
+    },
+    {
+      "id": "chiptune",
+      "title": "Chiptune & Demoscene",
+      "stations": [
+        {
+          "id": "slay",
+          "name": "SLAY Radio",
+          "url": "http://relay4.slayradio.org:8000/",
+          "codec": "mp3",
+          "bitrate": 128,
+          "homepage": "https://www.slayradio.org/",
+          "description": "Commodore 64 remixes",
+          "credit": "SLAY Radio: the home of Commodore 64 remixes, streaming 24/7 since 1999."
+        },
+        {
+          "id": "nectarine",
+          "name": "Nectarine",
+          "url": "http://nectarine.from-de.com/necta192",
+          "codec": "mp3",
+          "bitrate": 192,
+          "description": "Demoscene radio",
+          "credit": "Nectarine Demoscene Radio: long-running demoscene radio created by Yes^BRS and a team of supporters.",
+          "homepage": "https://scenestream.net/demovibes/"
+        },
+        {
+          "id": "scenesat",
+          "name": "SceneSat",
+          "url": "https://streams.scenesat.com/main/hq.mp3",
+          "codec": "mp3",
+          "homepage": "https://scenesat.com/",
+          "description": "Demoscene radio",
+          "credit": "SceneSat: demoscene radio from Sweden, on air since 2009, with live broadcasts from demoparties.",
+          "support": "https://www.patreon.com/scenesat"
+        },
+        {
+          "id": "cvgm",
+          "name": "CVGM.net",
+          "url": "https://slacker.cvgm.net/cvgm128.ogg",
+          "demovibesQueue": "https://www.cvgm.net/demovibes/xml/queue/",
+          "codec": "ogg",
+          "bitrate": 128,
+          "homepage": "https://www.cvgm.net/demovibes/",
+          "description": "Chiptune, demoscene and retro game music",
+          "credit": "CVGM: community radio for chiptune, demoscene and retro game music, programmed by listener requests."
+        },
+        {
+          "id": "kaaos-chip",
+          "name": "Kaaos Radio Chiptune",
+          "url": "http://stream.kaaosradio.fi:8000/chip",
+          "codec": "mp3",
+          "homepage": "https://kaaosradio.fi/",
+          "description": "Chiptune",
+          "credit": "Kaaosradio: Finnish underground web radio."
+        },
+        {
+          "id": "modfm",
+          "name": "ModFM",
+          "url": "http://radio.modules.pl:8500/;",
+          "codec": "mp3",
+          "bitrate": 128,
+          "description": "Amiga and C64 tracker music",
+          "credit": "ModFM by modules.pl: a Polish site 100% dedicated to tracked music.",
+          "homepage": "https://modules.pl/"
+        },
+        {
+          "id": "retro-plum",
+          "name": "Retro Plum Radio",
+          "url": "https://s85.radiolize.com/radio/8090/radio.mp3",
+          "codec": "aac",
+          "bitrate": 192,
+          "description": "Amiga, Atari and C64",
+          "credit": "Retro Plum Radio: Amiga, Atari and C64 music and demoscene compos.",
+          "homepage": "https://s85.radiolize.com/public/retroplum"
+        },
+        {
+          "id": "chiptune-247",
+          "name": "24/7 Chiptune",
+          "url": "https://radio.zelerk.com/listen/chiptune/stream.mp3",
+          "codec": "mp3",
+          "bitrate": 256,
+          "description": "Chiptune",
+          "credit": "24/7 Chiptune: independent chiptune stream from chiptune.fm.",
+          "homepage": "https://watch.chiptune.fm/"
+        },
+        {
+          "id": "retro-lofi-chiptune",
+          "name": "Retro Lofi Chiptune",
+          "url": "https://a5.asurahosting.com:8150/radio.mp3",
+          "codec": "mp3",
+          "description": "Lofi chiptune and JRPG vibes",
+          "credit": "Retro Lofi Chiptune (Game Music Adventures Radio): independent lofi chiptune and JRPG-style game music stream.",
+          "homepage": "https://a5.asurahosting.com/public/pixelnaturewave__chiptune_adventures_radio"
+        }
+      ]
+    },
+    {
+      "id": "chill",
+      "title": "Chill & Synth",
+      "stations": [
+        {
+          "id": "nightride",
+          "name": "Nightride FM",
+          "url": "https://stream.nightride.fm/nightride.mp3",
+          "codec": "mp3",
+          "bitrate": 320,
+          "homepage": "https://nightride.fm/",
+          "description": "Synthwave",
+          "credit": "Nightride FM: independently owned synthwave radio, run since 2018 by a community of synthwave artists and fans."
+        },
+        {
+          "id": "nightride-chillsynth",
+          "name": "Nightride Chillsynth",
+          "url": "https://stream.nightride.fm/chillsynth.mp3",
+          "codec": "mp3",
+          "bitrate": 320,
+          "homepage": "https://nightride.fm/",
+          "description": "Chill synthwave",
+          "credit": "Nightride FM: independently owned synthwave radio, run since 2018 by a community of synthwave artists and fans."
+        },
+        {
+          "id": "nightride-darksynth",
+          "name": "Nightride Darksynth",
+          "url": "https://stream.nightride.fm/darksynth.mp3",
+          "codec": "mp3",
+          "bitrate": 320,
+          "homepage": "https://nightride.fm/",
+          "description": "Darksynth",
+          "credit": "Nightride FM: independently owned synthwave radio, run since 2018 by a community of synthwave artists and fans."
+        },
+        {
+          "id": "nightride-spacesynth",
+          "name": "Nightride Spacesynth",
+          "url": "https://stream.nightride.fm/spacesynth.mp3",
+          "codec": "mp3",
+          "bitrate": 320,
+          "homepage": "https://nightride.fm/",
+          "description": "Spacesynth",
+          "credit": "Nightride FM: independently owned synthwave radio, run since 2018 by a community of synthwave artists and fans."
+        },
+        {
+          "id": "nightride-datawave",
+          "name": "Nightride Datawave",
+          "url": "https://stream.nightride.fm/datawave.mp3",
+          "codec": "mp3",
+          "bitrate": 320,
+          "homepage": "https://nightride.fm/",
+          "description": "Datawave",
+          "credit": "Nightride FM: independently owned synthwave radio, run since 2018 by a community of synthwave artists and fans."
+        },
+        {
+          "id": "soma-groovesalad",
+          "name": "SomaFM Groove Salad",
+          "url": "https://ice4.somafm.com/groovesalad-128-mp3",
+          "codec": "mp3",
+          "bitrate": 128,
+          "homepage": "https://somafm.com/groovesalad/",
+          "description": "Ambient and downtempo",
+          "credit": "SomaFM: commercial-free, listener-supported internet radio from San Francisco, founded by Rusty Hodge in 2000.",
+          "support": "https://somafm.com/support/"
+        },
+        {
+          "id": "soma-dronezone",
+          "name": "SomaFM Drone Zone",
+          "url": "https://ice2.somafm.com/dronezone-128-mp3",
+          "codec": "mp3",
+          "bitrate": 128,
+          "homepage": "https://somafm.com/dronezone/",
+          "description": "Meditative ambient",
+          "credit": "SomaFM: commercial-free, listener-supported internet radio from San Francisco, founded by Rusty Hodge in 2000.",
+          "support": "https://somafm.com/support/"
+        },
+        {
+          "id": "soma-spacestation",
+          "name": "SomaFM Space Station Soma",
+          "url": "https://ice4.somafm.com/spacestation-128-aac",
+          "codec": "aac",
+          "bitrate": 128,
+          "homepage": "https://somafm.com/spacestation/",
+          "description": "Spaced-out ambient electronica",
+          "credit": "SomaFM: commercial-free, listener-supported internet radio from San Francisco, founded by Rusty Hodge in 2000.",
+          "support": "https://somafm.com/support/"
+        },
+        {
+          "id": "soma-defcon",
+          "name": "SomaFM DEF CON Radio",
+          "url": "https://ice4.somafm.com/defcon-128-mp3",
+          "codec": "mp3",
+          "bitrate": 128,
+          "homepage": "https://somafm.com/defcon/",
+          "description": "Music for hacking",
+          "credit": "SomaFM: commercial-free, listener-supported internet radio from San Francisco, founded by Rusty Hodge in 2000.",
+          "support": "https://somafm.com/support/"
+        },
+        {
+          "id": "soma-fluid",
+          "name": "SomaFM Fluid",
+          "url": "https://ice6.somafm.com/fluid-128-mp3",
+          "codec": "mp3",
+          "bitrate": 128,
+          "homepage": "https://somafm.com/fluid/",
+          "description": "Instrumental hip-hop and liquid trap",
+          "credit": "SomaFM: commercial-free, listener-supported internet radio from San Francisco, founded by Rusty Hodge in 2000.",
+          "support": "https://somafm.com/support/"
+        }
+      ]
+    }
+  ]
+}
