@@ -3,63 +3,157 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Spriteamp Station Directory</title>
+  <title>Spriteamp · Retro game music radio</title>
+  <meta name="description" content="A love letter to 8-bit and 16-bit game music. Free internet radio for game soundtracks, remixes, chiptune and demoscene, with pixel-art visualizers. No ads, no account, no tracking. For iPhone, iPad, Mac and Apple Watch.">
+  <link rel="canonical" href="https://spriteamp.jeremymetzler.com/">
+  <link rel="icon" href="/img/icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#140C2E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spriteamp">
+  <meta property="og:title" content="Spriteamp · Retro game music radio">
+  <meta property="og:description" content="A love letter to 8-bit and 16-bit game music. Free, no ads, no account. For iPhone, iPad, Mac and Apple Watch.">
+  <meta property="og:url" content="https://spriteamp.jeremymetzler.com/">
+  <meta property="og:image" content="https://spriteamp.jeremymetzler.com/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Spriteamp's pixel pal wearing headphones on a neon city rooftop">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Spriteamp · Retro game music radio">
+  <meta name="twitter:description" content="A love letter to 8-bit and 16-bit game music. Free, no ads, no account.">
+  <meta name="twitter:image" content="https://spriteamp.jeremymetzler.com/img/og.jpg">
   <style>
     :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 2rem 1.25rem;
+      padding: 2rem 1.25rem 3rem;
       background: #140C2E;
       color: #E8E0FF;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       line-height: 1.6;
     }
-    main { max-width: 640px; margin: 0 auto; }
-    h1 { color: #FFE680; font-size: 1.5rem; margin-bottom: 0.5rem; }
-    h2 { color: #FF8AD8; font-size: 1.05rem; margin-top: 2rem; }
+    main { max-width: 760px; margin: 0 auto; }
+    .hero { text-align: center; }
+    .hero img.icon { width: 112px; height: 112px; border-radius: 24px; image-rendering: pixelated; }
+    h1 { color: #FFE680; font-size: 2rem; letter-spacing: 0.08em; margin: 0.75rem 0 0.25rem; }
+    .tagline { color: #FF8AD8; font-size: 1.05rem; margin: 0 0 1rem; }
+    .lede { max-width: 600px; margin: 0 auto; }
+    h2 { color: #FF8AD8; font-size: 1.05rem; margin: 0 0 0.5rem; }
     a { color: #8AE2FF; }
+    .status {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.35rem 0.8rem;
+      border: 2px solid #FFE680;
+      color: #FFE680;
+      font-size: 0.85rem;
+    }
+    .button {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.7rem 1.2rem;
+      background: #FF8AD8;
+      color: #140C2E;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 4px solid #B0509A;
+    }
+    .button:hover { background: #FFB0E6; }
+    .small { font-size: 0.85rem; color: #B8A8E8; }
+    .shots {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin: 2.5rem 0 0.5rem;
+    }
+    .shots img {
+      width: 31%;
+      max-width: 220px;
+      height: auto;
+      border-radius: 18px;
+      border: 2px solid #5A3D9A;
+    }
+    .caption { text-align: center; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
     .card {
       background: #241A4A;
       border: 2px solid #5A3D9A;
       padding: 1rem 1.25rem;
-      margin-top: 1.25rem;
     }
-    code { color: #FFE680; }
+    .card p { margin: 0; }
+    section.operators { margin-top: 3rem; }
+    footer { margin-top: 2.5rem; font-size: 0.9rem; text-align: center; }
+    @media (max-width: 480px) {
+      .shots { gap: 0.5rem; }
+      .shots img { border-radius: 12px; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>SPRITEAMP</h1>
-    <p>Public station directory for the Spriteamp retro game-music radio app.</p>
-
-    <div class="card">
-      <h2>Live Directory Feed</h2>
-      <p>
-        Spriteamp checks <a href="/stations.json"><code>/stations.json</code></a> for
-        updated community radio links. No cookies, analytics, or tracking scripts are used.
+    <div class="hero">
+      <img class="icon" src="/img/icon.png" alt="Spriteamp app icon">
+      <h1>SPRITEAMP</h1>
+      <p class="tagline">A love letter to 8-bit and 16-bit game music.</p>
+      <p class="lede">
+        Internet radio for video game soundtracks, fan remixes, chiptune and the demoscene,
+        with pixel-art visualizers and a little pixel pal who plays along.
+        Free, with every feature unlocked. No ads, no subscription, no account.
+        For iPhone, iPad, Mac and Apple Watch.
       </p>
+      <!-- LAUNCH: when 1.0 is approved, replace the status line and button with the App Store badge and link. -->
+      <span class="status">Coming soon to the App Store</span><br>
+      <a class="button" href="mailto:help@jeremymetzler.com?subject=Tell%20me%20when%20Spriteamp%20launches&amp;body=Please%20let%20me%20know%20when%20Spriteamp%20is%20on%20the%20App%20Store.">Tell me when it launches</a>
+      <p class="small">One email on launch day, then nothing else.</p>
     </div>
 
-    <div class="card">
-      <h2>Station Operators &amp; Rights Holders</h2>
-      <p>
-        Spriteamp is a fan-made radio player for publicly broadcast internet radio streams
-        and does not host, record, or re-encode audio. Every station is credited with a
-        direct link to its own site.
-      </p>
-      <p>
-        If you operate a listed station or hold rights to content and would like a listing
-        updated or removed promptly, please email
-        <a href="mailto:help@jeremymetzler.com">help@jeremymetzler.com</a> or open an issue on
-        <a href="https://github.com/Jmet-78/spriteamp-data/issues">GitHub</a>.
-      </p>
+    <div class="shots">
+      <img src="/img/02-player.jpg" alt="The Spriteamp player with a pixel-art visualizer" loading="lazy">
+      <img src="/img/03-visualizers.jpg" alt="Choosing among Spriteamp's retro visualizers" loading="lazy">
+      <img src="/img/04-desk-mode.jpg" alt="Spriteamp's Desk Mode" loading="lazy">
+    </div>
+    <p class="caption small">Spriteamp on iPhone</p>
+
+    <div class="grid">
+      <div class="card"><h2>28 visualizers</h2><p>8-bit and 16-bit mascot levels, arcade scenes, pixel bars, raster bars, plasma, starfield and more, all moving to the beat.</p></div>
+      <div class="card"><h2>24 pixel themes</h2><p>Console, home-computer and arcade palettes, with CRT scanlines, a curved screen and glow.</p></div>
+      <div class="card"><h2>Calm mode</h2><p>One switch for a slow, drifting starfield with no flashing, motion or vibration.</p></div>
+      <div class="card"><h2>Made for listening</h2><p>Song titles on the Lock Screen, background play, AirPlay, a sleep timer, widgets, Siri and Shortcuts, and iCloud sync.</p></div>
+      <div class="card"><h2>On your wrist</h2><p>Stream to Bluetooth headphones from Apple Watch, or use it as a remote.</p></div>
+      <div class="card"><h2>Every station credited</h2><p>Each station is run by people who love this music, with a link to support them. Search for more and add your own.</p></div>
     </div>
 
-    <p style="margin-top: 2rem; font-size: 0.9rem;">
-      <a href="https://privacy.jeremymetzler.com/spriteamp/">Spriteamp Privacy Policy</a>
-      &middot;
-      <a href="https://jeremymetzler.com">jeremymetzler.com</a>
-    </p>
+    <section class="operators" id="stations">
+      <div class="card">
+        <h2>Station operators &amp; rights holders</h2>
+        <p>
+          Spriteamp is a fan-made player for publicly broadcast internet radio streams.
+          It does not host, record or re-encode audio, and every station is credited with
+          a direct link to its own site. To have a listing updated or removed, email
+          <a href="mailto:help@jeremymetzler.com">help@jeremymetzler.com</a> or open an issue on
+          <a href="https://github.com/Jmet-78/spriteamp-data/issues">GitHub</a>.
+        </p>
+        <p style="margin-top: 0.75rem;" class="small">
+          The app reads its built-in station list from <a href="/stations.json"><code>/stations.json</code></a>.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p class="small">Spriteamp is a fan project. It isn't affiliated with or endorsed by the composers, game publishers or stations it plays, and it doesn't own any of the music.</p>
+      <p>
+        <a href="mailto:help@jeremymetzler.com">Help &amp; contact</a> &middot;
+        <a href="https://privacy.jeremymetzler.com/spriteamp/">Privacy</a> &middot;
+        <a href="https://jeremymetzler.com">jeremymetzler.com</a>
+      </p>
+      <p class="small">This page has no cookies, analytics or tracking scripts.</p>
+    </footer>
   </main>
 </body>
 </html>
