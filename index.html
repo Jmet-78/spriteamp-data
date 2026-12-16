@@ -96,6 +96,16 @@
       .shots { gap: 0.5rem; }
       .shots img { border-radius: 12px; }
     }
+    h2.section { color: #FFE680; font-size: 1.2rem; text-align: center; margin: 3rem 0 0.5rem; }
+    .center { text-align: center; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .gallery figure { margin: 0; }
+    .gallery img { width: 100%; height: auto; display: block; border-radius: 14px; border: 2px solid #5A3D9A; }
+    .gallery figcaption { font-size: 0.85rem; margin-top: 0.4rem; color: #FF8AD8; }
+    .gallery figcaption span { color: #B8A8E8; }
+    .card ul { margin: 0; padding-left: 1.1rem; }
+    .card li { margin: 0.25rem 0; }
+    @media (max-width: 480px) { .gallery { grid-template-columns: 1fr 1fr; gap: 0.6rem; } }
   </style>
 </head>
 <body>
@@ -121,13 +131,31 @@
     </div>
     <p class="caption small">Spriteamp on iPhone</p>
 
+    <section class="looks">
+      <h2 class="section">Pick your look</h2>
+      <p class="small center">24 themes, 28 visualizers, and Pocket, 8-bit and 16-bit pixel sizes. Mix them any way you like.</p>
+      <div class="gallery">
+        <figure><img src="/img/themes/01-console8-levelRunner.jpg" alt="8-Bit Console theme with the Level Runner visualizer" width="520" height="500" loading="lazy"><figcaption>8-Bit Console<br><span>Level Runner</span></figcaption></figure>
+        <figure><img src="/img/themes/02-crimsonCream-sunsetDrive.jpg" alt="Crimson &amp; Cream theme with the Sunset Drive visualizer" width="520" height="500" loading="lazy"><figcaption>Crimson &amp; Cream<br><span>Sunset Drive</span></figcaption></figure>
+        <figure><img src="/img/themes/03-lavenderSlab-turnBattle.jpg" alt="Lavender Slab theme with the Turn Battle visualizer" width="520" height="500" loading="lazy"><figcaption>Lavender Slab<br><span>Turn Battle</span></figcaption></figure>
+        <figure><img src="/img/themes/04-redStripe-nightRunV2.jpg" alt="Red Stripe 16 theme with the Night Run visualizer" width="520" height="500" loading="lazy"><figcaption>Red Stripe 16<br><span>Night Run</span></figcaption></figure>
+        <figure><img src="/img/themes/05-homeComputer-plasma.jpg" alt="Home Computer theme with the Plasma visualizer" width="520" height="500" loading="lazy"><figcaption>Home Computer<br><span>Plasma</span></figcaption></figure>
+        <figure><img src="/img/themes/06-handheld-pixelBars.jpg" alt="Handheld theme with the Pixel Bars visualizer" width="520" height="500" loading="lazy"><figcaption>Handheld<br><span>Pixel Bars</span></figcaption></figure>
+        <figure><img src="/img/themes/07-amberPhosphor-oscilloscope.jpg" alt="Amber Phosphor theme with the Oscilloscope visualizer" width="520" height="500" loading="lazy"><figcaption>Amber Phosphor<br><span>Oscilloscope</span></figcaption></figure>
+        <figure><img src="/img/themes/08-arcadeNeon-skyAce.jpg" alt="Arcade Neon theme with the Sky Ace visualizer" width="520" height="500" loading="lazy"><figcaption>Arcade Neon<br><span>Sky Ace</span></figcaption></figure>
+        <figure><img src="/img/themes/09-woodgrain-streetBrawl.jpg" alt="Woodgrain '77 theme with the Street Brawl visualizer" width="520" height="500" loading="lazy"><figcaption>Woodgrain '77<br><span>Street Brawl</span></figcaption></figure>
+        <figure><img src="/img/themes/10-jadeCabinet-soundClash.jpg" alt="Jade Cabinet theme with the Sound Clash visualizer" width="520" height="500" loading="lazy"><figcaption>Jade Cabinet<br><span>Sound Clash</span></figcaption></figure>
+      </div>
+    </section>
+
+    <h2 class="section">What's inside</h2>
     <div class="grid">
-      <div class="card"><h2>28 visualizers</h2><p>8-bit and 16-bit mascot levels, arcade scenes, pixel bars, raster bars, plasma, starfield and more, all moving to the beat.</p></div>
-      <div class="card"><h2>24 pixel themes</h2><p>Console, home-computer and arcade palettes, with CRT scanlines, a curved screen and glow.</p></div>
-      <div class="card"><h2>Calm mode</h2><p>One switch for a slow, drifting starfield with no flashing, motion or vibration.</p></div>
-      <div class="card"><h2>Made for listening</h2><p>Song titles on the Lock Screen, background play, AirPlay, a sleep timer, widgets, Siri and Shortcuts, and iCloud sync.</p></div>
-      <div class="card"><h2>On your wrist</h2><p>Stream to Bluetooth headphones from Apple Watch, or use it as a remote.</p></div>
-      <div class="card"><h2>Every station credited</h2><p>Each station is run by people who love this music, with a link to support them. Search for more and add your own.</p></div>
+      <div class="card"><h2>Press Start</h2><ul><li>Hand-picked stations for classic game music, RPG soundtracks, chiptune, demoscene and chill synth</li><li>Search a community directory of game radio, or open any stream by its web address</li><li>Swipe a station to make it a favorite</li></ul></div>
+      <div class="card"><h2>A screen that plays along</h2><ul><li>28 retro visualizers: mascot levels, arcade scenes, pixel bars, raster bars, plasma, starfield and more</li><li>24 pixel themes with CRT scanlines, a curved screen, glow and LCD effects</li><li>Full-screen Desk Mode for your desk, nightstand or TV</li><li>Calm mode: a slow, drifting starfield with no flashing, motion or vibration</li></ul></div>
+      <div class="card"><h2>Made for listening</h2><ul><li>Song titles on the Lock Screen, background play and AirPlay</li><li>Recently Heard keeps your last 100 songs, ready to look up</li><li>A sleep timer that fades out gently, and a retro EQ</li><li>Home Screen, Lock Screen and StandBy widgets</li><li>Siri and Shortcuts, keyboard shortcuts on iPad and Mac, iCloud sync</li></ul></div>
+      <div class="card"><h2>Everywhere you listen</h2><ul><li>iPhone, iPhone Duo, iPad and Mac</li><li>Apple Watch: stream to Bluetooth headphones, or use it as a remote</li><li>With Apple Music, shelves of official game soundtracks</li></ul></div>
+      <div class="card"><h2>Free, every feature unlocked</h2><ul><li>No ads, no subscription, no account</li><li>No tracking: your favorites stay on your devices</li><li>An optional tip jar helps keep it going</li></ul></div>
+      <div class="card"><h2>Every station credited</h2><ul><li>Each station is run by people who love this music</li><li>Every one gets its own screen with a link to support it</li></ul></div>
     </div>
 
     <section class="operators" id="stations">
