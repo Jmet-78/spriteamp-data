@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "checked": "2026-12-07",
+  "checked": "2026-12-16",
   "notes": [
     "Every stream below played real audio in a live test on 2026-12-07 and sends ICY song titles, except CVGM.net (Ogg, no ICY titles).",
     "Streams with http:// need the iOS App Transport Security media exception (NSAllowsArbitraryLoadsForMedia).",
@@ -11,7 +11,8 @@
     "Left out: GTARadio.net (rebroadcasts licensed game soundtracks), VG Radio and Radio Caprice Chiptune (dead), anime and top-40 stations (off-theme; reachable through search).",
     "Credits (2026-12-07) use only facts found on each station's own site or in public references. Where the operator is unknown, the credit says 'independent station'. Confirm or enrich with each station before a public release.",
     "Rainwave sends an empty ICY StreamTitle; the app reads song, game and composer from https://rainwave.cc/api4/info?sid=<rainwaveSID> instead.",
-    "2026-12-07: added the RPG & JRPG section (RPGamers, Final Fantasy Radio, Fluffy Land RPG, Fallout.fm 1 and 2), all live-tested; Fallout.fm is Ogg, titles from its Icecast status page."
+    "2026-12-07: added the RPG & JRPG section (RPGamers, Final Fantasy Radio, Fluffy Land RPG, Fallout.fm 1 and 2), all live-tested; Fallout.fm is Ogg, titles from its Icecast status page.",
+    "2026-12-16: full audio & ICY audit; replaced RetroByte Radio (dead air) with NoLife-Radio and RadioSEGA, replaced Retro Plum Radio (HTTP 502) with CommodExplorer, and added Amiga Paradise Radio."
   ],
   "sections": [
     {
@@ -110,13 +111,24 @@
           "credit": "Gamesboro Radio: independent video game music station, 24/7."
         },
         {
-          "id": "retrobyte",
-          "name": "RetroByte Radio",
-          "url": "https://retrobytesradio.radioca.st/stream",
+          "id": "nolife-radio",
+          "name": "NoLife-Radio",
+          "url": "https://listen.nolife-radio.com/",
           "codec": "mp3",
-          "description": "Retro game soundtracks",
-          "credit": "RetroByte Radio: independent station playing retro game soundtracks.",
-          "homepage": "https://www.retrobyteradio.com/"
+          "bitrate": 96,
+          "homepage": "https://nolife-radio.com/",
+          "description": "Retro to modern video game soundtracks",
+          "credit": "NoLife-Radio: independent 24/7 video game music radio with listener-rated tracks spanning 8-bit and 16-bit classics to modern soundtracks."
+        },
+        {
+          "id": "radiosega",
+          "name": "RadioSEGA",
+          "url": "https://icecast.radiosega.net/live",
+          "codec": "aac",
+          "bitrate": 256,
+          "homepage": "https://www.radiosega.net/",
+          "description": "SEGA soundtracks, remixes and live shows",
+          "credit": "RadioSEGA: community-run internet radio founded in 2006, streaming SEGA arcade, console and handheld music and remixes 24/7."
         },
         {
           "id": "paralax",
@@ -241,14 +253,23 @@
           "homepage": "https://modules.pl/"
         },
         {
-          "id": "retro-plum",
-          "name": "Retro Plum Radio",
-          "url": "https://s85.radiolize.com/radio/8090/radio.mp3",
-          "codec": "aac",
-          "bitrate": 192,
-          "description": "Amiga, Atari and C64",
-          "credit": "Retro Plum Radio: Amiga, Atari and C64 music and demoscene compos.",
-          "homepage": "https://s85.radiolize.com/public/retroplum"
+          "id": "commodexplorer",
+          "name": "CommodExplorer",
+          "url": "https://manager8.streamradio.fr:2295/stream",
+          "codec": "mp3",
+          "bitrate": 320,
+          "description": "Commodore 64, Amiga and 80s/90s computer music",
+          "credit": "CommodExplorer: French web radio by CORSAIRE Production dedicated to C64, Amiga, demoscene SID/MOD tracks and retro computer music.",
+          "homepage": "http://commodexplorer.c-prod.com/"
+        },
+        {
+          "id": "amiga-paradise",
+          "name": "Amiga Paradise Radio",
+          "url": "http://amigaparadise.com:8000/amigaparadise.mp3",
+          "codec": "mp3",
+          "description": "Amiga games, demoscene, cracktros and musicdisks",
+          "credit": "Amiga Paradise: preservation archive and 24/7 radio dedicated to Commodore Amiga game soundtracks, demoscene modules, cracktros and musicdisks.",
+          "homepage": "https://amigaparadise.com/"
         },
         {
           "id": "chiptune-247",
