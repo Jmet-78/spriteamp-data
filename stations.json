@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "checked": "2026-12-16",
+  "checked": "2026-12-17",
   "notes": [
     "Every stream below played real audio in a live test on 2026-12-07 and sends ICY song titles, except CVGM.net (Ogg, no ICY titles).",
     "Streams with http:// need the iOS App Transport Security media exception (NSAllowsArbitraryLoadsForMedia).",
@@ -109,6 +109,15 @@
           "homepage": "https://radio.gamesboro.org/",
           "description": "Video game music 24/7",
           "credit": "Gamesboro Radio: independent video game music station, 24/7."
+        },
+        {
+          "id": "retrobyte",
+          "name": "RetroByte Radio",
+          "url": "https://retrobyteradio.radioca.st/stream",
+          "codec": "mp3",
+          "description": "Retro game soundtracks",
+          "credit": "RetroByte Radio: independent station playing retro game soundtracks.",
+          "homepage": "https://www.retrobyteradio.com/"
         },
         {
           "id": "nolife-radio",
