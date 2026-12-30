@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Spriteamp · Retro game music radio</title>
-  <meta name="description" content="A love letter to 8-bit and 16-bit game music. Free internet radio for game soundtracks, remixes, chiptune and demoscene, with pixel-art visualizers. No ads, no account, no tracking. For iPhone, iPad, Mac and Apple Watch.">
+  <meta name="description" content="A love letter to 8-bit and 16-bit game music. Free internet radio for game soundtracks, remixes, chiptune and demoscene, with pixel-art visualizers. No ads, no account, no tracking. For iPhone, iPhone Duo, iPad, Mac and Apple Watch.">
   <link rel="canonical" href="https://spriteamp.jeremymetzler.com/">
   <link rel="icon" href="/img/icon.png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Spriteamp">
   <meta property="og:title" content="Spriteamp · Retro game music radio">
-  <meta property="og:description" content="A love letter to 8-bit and 16-bit game music. Free, no ads, no account. For iPhone, iPad, Mac and Apple Watch.">
+  <meta property="og:description" content="A love letter to 8-bit and 16-bit game music. Free, no ads, no account. For iPhone, iPhone Duo, iPad, Mac and Apple Watch.">
   <meta name="apple-itunes-app" content="app-id=6844296585">
   <meta property="og:url" content="https://spriteamp.jeremymetzler.com/">
   <meta property="og:image" content="https://spriteamp.jeremymetzler.com/img/og.jpg">
@@ -42,7 +42,12 @@
     .tagline { color: #FF8AD8; font-size: 1.05rem; margin: 0 0 1rem; }
     .lede { max-width: 600px; margin: 0 auto; }
     h2 { color: #FF8AD8; font-size: 1.05rem; margin: 0 0 0.5rem; }
+    .card h3 { color: #FF8AD8; font-size: 1.05rem; margin: 0 0 0.5rem; }
     a { color: #8AE2FF; }
+    a:focus-visible { outline: 2px solid #FFE680; outline-offset: 3px; border-radius: 3px; }
+    .top-nav { display: flex; align-items: center; margin: -0.5rem 0 1.25rem; }
+    .top-nav a { display: inline-flex; align-items: center; min-height: 44px; color: #B8A8E8; text-decoration: none; font-size: 0.9rem; }
+    .top-nav a:hover { color: #8AE2FF; text-decoration: underline; }
     .badge { margin: 1.75rem 0 0; }
     .badge img { display: inline-block; }
     .status {
@@ -93,6 +98,11 @@
     .card p { margin: 0; }
     section.operators { margin-top: 3rem; }
     footer { margin-top: 2.5rem; font-size: 0.9rem; text-align: center; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; margin: 0.75rem 0; }
+    .footer-links a { white-space: nowrap; }
+    @media (max-width: 640px) {
+      footer a, .operators a { display: inline-flex; align-items: center; min-height: 44px; }
+    }
     @media (max-width: 480px) {
       .shots { gap: 0.5rem; }
       .shots img { border-radius: 12px; }
@@ -111,6 +121,9 @@
 </head>
 <body>
   <main>
+    <nav class="top-nav" aria-label="Site navigation">
+      <a href="https://jeremymetzler.com/">← jeremymetzler.com</a>
+    </nav>
     <div class="hero">
       <img class="icon" src="/img/icon.png" alt="Spriteamp app icon">
       <h1>SPRITEAMP</h1>
@@ -119,7 +132,7 @@
         Internet radio for video game soundtracks, fan remixes, chiptune and the demoscene,
         with pixel-art visualizers and a little pixel pal who plays along.
         Free, with every feature unlocked. No ads, no subscription, no account.
-        For iPhone, iPad, Mac and Apple Watch. Coming soon to Android.
+        For iPhone, iPhone Duo, iPad, Mac and Apple Watch. Coming soon to Android.
       </p>
       <p class="badge"><a href="https://apps.apple.com/app/spriteamp/id6844296585"><img src="/img/app-store-badge.svg" alt="Download on the Apple App Store" width="180" height="60"></a></p>
       <p class="small">Free on the Apple App Store &middot; Coming soon to Android.</p>
@@ -151,12 +164,12 @@
 
     <h2 class="section">What's inside</h2>
     <div class="grid">
-      <div class="card"><h2>Press Start</h2><ul><li>Hand-picked stations for classic game music, RPG soundtracks, chiptune, demoscene and chill synth</li><li>Search a community directory of game radio, or open any stream by its web address</li><li>Swipe a station to make it a favorite</li></ul></div>
-      <div class="card"><h2>A screen that plays along</h2><ul><li>28 retro visualizers: mascot levels, arcade scenes, pixel bars, raster bars, plasma, starfield and more</li><li>24 pixel themes with CRT scanlines, a curved screen, glow and LCD effects</li><li>Full-screen Desk Mode for your desk, nightstand or TV</li><li>Calm mode: a slow, drifting starfield with no flashing, motion or vibration</li></ul></div>
-      <div class="card"><h2>Made for listening</h2><ul><li>Song titles on the Lock Screen, background play and AirPlay</li><li>Recently Heard keeps your last 100 songs, ready to look up</li><li>A sleep timer that fades out gently, and a retro EQ</li><li>Home Screen, Lock Screen and StandBy widgets</li><li>Siri and Shortcuts, keyboard shortcuts on iPad and Mac, iCloud sync</li></ul></div>
-      <div class="card"><h2>Everywhere you listen</h2><ul><li>iPhone, iPhone Duo, iPad and Mac</li><li>Apple Watch: stream to Bluetooth headphones, or use it as a remote</li><li>With Apple Music, shelves of official game soundtracks</li><li>Coming soon to Android</li></ul></div>
-      <div class="card"><h2>Free, every feature unlocked</h2><ul><li>No ads, no subscription, no account</li><li>No tracking: your favorites stay on your devices</li><li>An optional tip jar helps keep it going</li></ul></div>
-      <div class="card"><h2>Every station credited</h2><ul><li>Each station is run by people who love this music</li><li>Every one gets its own screen with a link to support it</li></ul></div>
+      <div class="card"><h3>Press Start</h3><ul><li>Hand-picked stations for classic game music, RPG soundtracks, chiptune, demoscene and chill synth</li><li>Search a community directory of game radio, or open any stream by its web address</li><li>Swipe a station to make it a favorite</li></ul></div>
+      <div class="card"><h3>A screen that plays along</h3><ul><li>28 retro visualizers: mascot levels, arcade scenes, pixel bars, raster bars, plasma, starfield and more</li><li>24 pixel themes with CRT scanlines, a curved screen, glow and LCD effects</li><li>Full-screen Desk Mode for your desk, nightstand or TV</li><li>Calm mode: a slow, drifting starfield with no flashing, motion or vibration</li></ul></div>
+      <div class="card"><h3>Made for listening</h3><ul><li>Song titles on the Lock Screen, background play and AirPlay</li><li>Recently Heard keeps your last 100 songs, ready to look up</li><li>A sleep timer that fades out gently, and a retro EQ</li><li>Home Screen, Lock Screen and StandBy widgets</li><li>Siri and Shortcuts, keyboard shortcuts on iPad and Mac, iCloud sync</li></ul></div>
+      <div class="card"><h3>Everywhere you listen</h3><ul><li>iPhone, iPhone Duo, iPad and Mac</li><li>Apple Watch: stream to Bluetooth headphones, or use it as a remote</li><li>With Apple Music, shelves of official game soundtracks</li><li>Coming soon to Android</li></ul></div>
+      <div class="card"><h3>Free, every feature unlocked</h3><ul><li>No ads, no subscription, no account</li><li>No tracking: your favorites stay on your devices</li><li>An optional tip jar helps keep it going</li></ul></div>
+      <div class="card"><h3>Every station credited</h3><ul><li>Each station is run by people who love this music</li><li>Every one gets its own screen with a link to support it</li></ul></div>
     </div>
 
     <section class="operators" id="stations">
@@ -177,11 +190,11 @@
 
     <footer>
       <p class="small">Spriteamp is a fan project. It isn't affiliated with or endorsed by the composers, game publishers or stations it plays, and it doesn't own any of the music.</p>
-      <p>
-        <a href="mailto:help@jeremymetzler.com">Help &amp; contact</a> &middot;
-        <a href="https://privacy.jeremymetzler.com/spriteamp/">Privacy</a> &middot;
-        <a href="https://jeremymetzler.com">jeremymetzler.com</a>
-      </p>
+      <div class="footer-links">
+        <a href="mailto:help@jeremymetzler.com">Help &amp; contact</a>
+        <a href="https://privacy.jeremymetzler.com/spriteamp/">Privacy</a>
+        <a href="https://jeremymetzler.com/">jeremymetzler.com</a>
+      </div>
       <p class="small">This page has no cookies, analytics or tracking scripts.</p>
     </footer>
   </main>
