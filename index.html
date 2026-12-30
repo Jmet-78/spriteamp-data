@@ -23,6 +23,28 @@
   <meta name="twitter:title" content="Spriteamp · Retro game music radio">
   <meta name="twitter:description" content="A love letter to 8-bit and 16-bit game music. Free, no ads, no account.">
   <meta name="twitter:image" content="https://spriteamp.jeremymetzler.com/img/og.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Spriteamp",
+    "url": "https://spriteamp.jeremymetzler.com/",
+    "downloadUrl": "https://apps.apple.com/app/spriteamp/id6844296585",
+    "applicationCategory": "MusicApplication",
+    "operatingSystem": "iOS, iPadOS, watchOS, macOS",
+    "description": "A love letter to 8-bit and 16-bit game music. Free internet radio for game soundtracks, remixes, chiptune and demoscene, with pixel-art visualizers. No ads, no account, no tracking. For iPhone, iPhone Duo, iPad, Mac and Apple Watch.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Jeremy Metzler",
+      "url": "https://jeremymetzler.com/"
+    }
+  }
+  </script>
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -76,13 +98,32 @@
       justify-content: center;
       margin: 2.5rem 0 0.5rem;
     }
-    .shots img {
+    .shots .zoom-btn {
       width: 31%;
       max-width: 220px;
+      border-radius: 18px;
+    }
+    .shots img {
+      width: 100%;
+      max-width: none;
       height: auto;
+      display: block;
       border-radius: 18px;
       border: 2px solid #5A3D9A;
     }
+    .zoom-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+      font: inherit;
+      color: inherit;
+      border-radius: 14px;
+    }
+    .zoom-btn:hover img { border-color: #FFE680; }
+    .zoom-btn:focus-visible { outline: 2px solid #FFE680; outline-offset: 4px; }
     .caption { text-align: center; }
     .grid {
       display: grid;
@@ -96,16 +137,61 @@
       padding: 1rem 1.25rem;
     }
     .card p { margin: 0; }
+    .bottom-cta {
+      margin-top: 3rem;
+      padding: 1.75rem 1.25rem;
+      background: #241A4A;
+      border: 2px solid #5A3D9A;
+      text-align: center;
+    }
+    .bottom-cta h2.section { margin: 0 0 0.5rem; }
+    .bottom-cta .badge { margin: 1rem 0 0.75rem; }
+    .android-notify { margin: 0; }
+    .lightbox {
+      max-width: min(94vw, 900px);
+      max-height: 92vh;
+      padding: 0;
+      border: 2px solid #5A3D9A;
+      background: #140C2E;
+      color: #E8E0FF;
+      overflow: auto;
+    }
+    .lightbox::backdrop { background: rgba(10, 6, 24, 0.88); }
+    .lightbox-inner { padding: 1rem 1rem 1.25rem; text-align: center; }
+    .lightbox-bar { display: flex; justify-content: flex-end; margin-bottom: 0.5rem; }
+    .lightbox-close {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 0.9rem;
+      border: 2px solid #5A3D9A;
+      background: #241A4A;
+      color: #FFE680;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lightbox-close:hover { border-color: #FFE680; }
+    .lightbox-close:focus-visible { outline: 2px solid #FFE680; outline-offset: 2px; }
+    .lightbox-img { display: block; max-width: 100%; max-height: 75vh; width: auto; height: auto; margin: 0 auto; border: 2px solid #5A3D9A; }
+    .lightbox-caption { margin: 0.75rem 0 0; font-size: 0.9rem; color: #FF8AD8; }
     section.operators { margin-top: 3rem; }
     footer { margin-top: 2.5rem; font-size: 0.9rem; text-align: center; }
     .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; margin: 0.75rem 0; }
     .footer-links a { white-space: nowrap; }
     @media (max-width: 640px) {
-      footer a, .operators a { display: inline-flex; align-items: center; min-height: 44px; }
-    }
-    @media (max-width: 480px) {
-      .shots { gap: 0.5rem; }
-      .shots img { border-radius: 12px; }
+      footer a, .operators a, .android-notify a { display: inline-flex; align-items: center; min-height: 44px; }
+      .shots {
+        justify-content: flex-start;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 0.25rem 1.25rem 0.75rem;
+        margin-inline: -1.25rem;
+        gap: 0.85rem;
+      }
+      .shots .zoom-btn { flex: 0 0 auto; width: 72vw; max-width: 240px; scroll-snap-align: center; border-radius: 14px; }
+      .shots img { width: 100%; max-width: none; border-radius: 14px; }
     }
     h2.section { color: #FFE680; font-size: 1.2rem; text-align: center; margin: 3rem 0 0.5rem; }
     .center { text-align: center; }
@@ -125,7 +211,7 @@
       <a href="https://jeremymetzler.com/">← jeremymetzler.com</a>
     </nav>
     <div class="hero">
-      <img class="icon" src="/img/icon.png" alt="Spriteamp app icon">
+      <img class="icon" src="/img/icon.png" alt="Spriteamp app icon" width="112" height="112">
       <h1>SPRITEAMP</h1>
       <p class="tagline">A love letter to 8-bit and 16-bit game music.</p>
       <p class="lede">
@@ -139,9 +225,15 @@
     </div>
 
     <div class="shots">
-      <img src="/img/02-player.jpg" alt="The Spriteamp player with a pixel-art visualizer" loading="lazy">
-      <img src="/img/03-visualizers.jpg" alt="Choosing among Spriteamp's retro visualizers" loading="lazy">
-      <img src="/img/04-desk-mode.jpg" alt="Spriteamp's Desk Mode" loading="lazy">
+      <button type="button" class="zoom-btn" data-zoom-src="/img/02-player.jpg" data-zoom-alt="The Spriteamp player with a pixel-art visualizer" data-zoom-caption="Spriteamp player on iPhone" aria-label="View larger: Spriteamp player">
+        <img src="/img/02-player.jpg" alt="The Spriteamp player with a pixel-art visualizer" width="600" height="1304" fetchpriority="high">
+      </button>
+      <button type="button" class="zoom-btn" data-zoom-src="/img/03-visualizers.jpg" data-zoom-alt="Choosing among Spriteamp's retro visualizers" data-zoom-caption="Choosing among retro visualizers" aria-label="View larger: Spriteamp visualizers">
+        <img src="/img/03-visualizers.jpg" alt="Choosing among Spriteamp's retro visualizers" width="600" height="1304">
+      </button>
+      <button type="button" class="zoom-btn" data-zoom-src="/img/04-desk-mode.jpg" data-zoom-alt="Spriteamp's Desk Mode" data-zoom-caption="Spriteamp Desk Mode" aria-label="View larger: Spriteamp Desk Mode">
+        <img src="/img/04-desk-mode.jpg" alt="Spriteamp's Desk Mode" width="600" height="1304">
+      </button>
     </div>
     <p class="caption small">Spriteamp on iPhone</p>
 
@@ -149,16 +241,16 @@
       <h2 class="section">Pick your look</h2>
       <p class="small center">24 themes, 28 visualizers, and Pocket, 8-bit and 16-bit pixel sizes. Mix them any way you like.</p>
       <div class="gallery">
-        <figure><img src="/img/themes/01-console8-levelRunner.jpg" alt="8-Bit Console theme with the Level Runner visualizer" width="520" height="500" loading="lazy"><figcaption>8-Bit Console<br><span>Level Runner</span></figcaption></figure>
-        <figure><img src="/img/themes/02-crimsonCream-sunsetDrive.jpg" alt="Crimson &amp; Cream theme with the Sunset Drive visualizer" width="520" height="500" loading="lazy"><figcaption>Crimson &amp; Cream<br><span>Sunset Drive</span></figcaption></figure>
-        <figure><img src="/img/themes/03-lavenderSlab-turnBattle.jpg" alt="Lavender Slab theme with the Turn Battle visualizer" width="520" height="500" loading="lazy"><figcaption>Lavender Slab<br><span>Turn Battle</span></figcaption></figure>
-        <figure><img src="/img/themes/04-redStripe-nightRunV2.jpg" alt="Red Stripe 16 theme with the Night Run visualizer" width="520" height="500" loading="lazy"><figcaption>Red Stripe 16<br><span>Night Run</span></figcaption></figure>
-        <figure><img src="/img/themes/05-homeComputer-plasma.jpg" alt="Home Computer theme with the Plasma visualizer" width="520" height="500" loading="lazy"><figcaption>Home Computer<br><span>Plasma</span></figcaption></figure>
-        <figure><img src="/img/themes/06-handheld-pixelBars.jpg" alt="Handheld theme with the Pixel Bars visualizer" width="520" height="500" loading="lazy"><figcaption>Handheld<br><span>Pixel Bars</span></figcaption></figure>
-        <figure><img src="/img/themes/07-amberPhosphor-oscilloscope.jpg" alt="Amber Phosphor theme with the Oscilloscope visualizer" width="520" height="500" loading="lazy"><figcaption>Amber Phosphor<br><span>Oscilloscope</span></figcaption></figure>
-        <figure><img src="/img/themes/08-arcadeNeon-skyAce.jpg" alt="Arcade Neon theme with the Sky Ace visualizer" width="520" height="500" loading="lazy"><figcaption>Arcade Neon<br><span>Sky Ace</span></figcaption></figure>
-        <figure><img src="/img/themes/09-woodgrain-streetBrawl.jpg" alt="Woodgrain '77 theme with the Street Brawl visualizer" width="520" height="500" loading="lazy"><figcaption>Woodgrain '77<br><span>Street Brawl</span></figcaption></figure>
-        <figure><img src="/img/themes/10-jadeCabinet-soundClash.jpg" alt="Jade Cabinet theme with the Sound Clash visualizer" width="520" height="500" loading="lazy"><figcaption>Jade Cabinet<br><span>Sound Clash</span></figcaption></figure>
+        <figure><button type="button" class="zoom-btn" data-zoom-src="/img/themes/01-console8-levelRunner.jpg" data-zoom-alt="8-Bit Console theme with the Level Runner visualizer" data-zoom-caption="8-Bit Console · Level Runner" aria-label="View larger: 8-Bit Console with Level Runner"><img src="/img/themes/01-console8-levelRunner.jpg" alt="8-Bit Console theme with the Level Runner visualizer" width="520" height="500" loading="lazy"></button><figcaption>8-Bit Console<br><span>Level Runner</span></figcaption></figure>
+        <figure><button type="button" class="zoom-btn" data-zoom-src="/img/themes/02-crimsonCream-sunsetDrive.jpg" data-zoom-alt="Crimson &amp; Cream theme with the Sunset Drive visualizer" data-zoom-caption="Crimson &amp; Cream · Sunset Drive" aria-label="View larger: Crimson and Cream with Sunset Drive"><img src="/img/themes/02-crimsonCream-sunsetDrive.jpg" alt="Crimson &amp; Cream theme with the Sunset Drive visualizer" width="520" height="500" loading="lazy"></button><figcaption>Crimson &amp; Cream<br><span>Sunset Drive</span></figcaption></figure>
+        <figure><button type="button" class="zoom-btn" data-zoom-src="/img/themes/03-lavenderSlab-turnBattle.jpg" data-zoom-alt="Lavender Slab theme with the Turn Battle visualizer" data-zoom-caption="Lavender Slab · Turn Battle" aria-label="View larger: Lavender Slab with Turn Battle"><img src="/img/themes/03-lavenderSlab-turnBattle.jpg" alt="Lavender Slab theme with the Turn Battle visualizer" width="520" height="500" loading="lazy"></button><figcaption>Lavender Slab<br><span>Turn Battle</span></figcaption></figure>
+        <figure><button type="button" class="zoom-btn" data-zoom-src="/img/themes/04-redStripe-nightRunV2.jpg" data-zoom-alt="Red Stripe 16 theme with the Night Run visualizer" data-zoom-caption="Red Stripe 16 · Night Run" aria-label="View larger: Red Stripe 16 with Night Run"><img src="/img/themes/04-redStripe-nightRunV2.jpg" alt="Red Stripe 16 theme with the Night Run visualizer" width="520" height="500" loading="lazy"></button><figcaption>Red Stripe 16<br><span>Night Run</span></figcaption></figure>
+        <figure><button type="button" class="zoom-btn" data-zoom-src="/img/themes/05-homeComputer-plasma.jpg" data-zoom-alt="Home Computer theme with the Plasma visualizer" data-zoom-caption="Home Computer · Plasma" aria-label="View larger: Home Computer with Plasma"><img src="/img/themes/05-homeComputer-plasma.jpg" alt="Home Computer theme with the Plasma visualizer" width="520" height="500" loading="lazy"></button><figcaption>Home Computer<br><span>Plasma</span></figcaption></figure>
+        <figure><button type="button" class="zoom-btn" data-zoom-src="/img/themes/06-handheld-pixelBars.jpg" data-zoom-alt="Handheld theme with the Pixel Bars visualizer" data-zoom-caption="Handheld · Pixel Bars" aria-label="View larger: Handheld with Pixel Bars"><img src="/img/themes/06-handheld-pixelBars.jpg" alt="Handheld theme with the Pixel Bars visualizer" width="520" height="500" loading="lazy"></button><figcaption>Handheld<br><span>Pixel Bars</span></figcaption></figure>
+        <figure><button type="button" class="zoom-btn" data-zoom-src="/img/themes/07-amberPhosphor-oscilloscope.jpg" data-zoom-alt="Amber Phosphor theme with the Oscilloscope visualizer" data-zoom-caption="Amber Phosphor · Oscilloscope" aria-label="View larger: Amber Phosphor with Oscilloscope"><img src="/img/themes/07-amberPhosphor-oscilloscope.jpg" alt="Amber Phosphor theme with the Oscilloscope visualizer" width="520" height="500" loading="lazy"></button><figcaption>Amber Phosphor<br><span>Oscilloscope</span></figcaption></figure>
+        <figure><button type="button" class="zoom-btn" data-zoom-src="/img/themes/08-arcadeNeon-skyAce.jpg" data-zoom-alt="Arcade Neon theme with the Sky Ace visualizer" data-zoom-caption="Arcade Neon · Sky Ace" aria-label="View larger: Arcade Neon with Sky Ace"><img src="/img/themes/08-arcadeNeon-skyAce.jpg" alt="Arcade Neon theme with the Sky Ace visualizer" width="520" height="500" loading="lazy"></button><figcaption>Arcade Neon<br><span>Sky Ace</span></figcaption></figure>
+        <figure><button type="button" class="zoom-btn" data-zoom-src="/img/themes/09-woodgrain-streetBrawl.jpg" data-zoom-alt="Woodgrain '77 theme with the Street Brawl visualizer" data-zoom-caption="Woodgrain '77 · Street Brawl" aria-label="View larger: Woodgrain 77 with Street Brawl"><img src="/img/themes/09-woodgrain-streetBrawl.jpg" alt="Woodgrain '77 theme with the Street Brawl visualizer" width="520" height="500" loading="lazy"></button><figcaption>Woodgrain '77<br><span>Street Brawl</span></figcaption></figure>
+        <figure><button type="button" class="zoom-btn" data-zoom-src="/img/themes/10-jadeCabinet-soundClash.jpg" data-zoom-alt="Jade Cabinet theme with the Sound Clash visualizer" data-zoom-caption="Jade Cabinet · Sound Clash" aria-label="View larger: Jade Cabinet with Sound Clash"><img src="/img/themes/10-jadeCabinet-soundClash.jpg" alt="Jade Cabinet theme with the Sound Clash visualizer" width="520" height="500" loading="lazy"></button><figcaption>Jade Cabinet<br><span>Sound Clash</span></figcaption></figure>
       </div>
     </section>
 
@@ -171,6 +263,12 @@
       <div class="card"><h3>Free, every feature unlocked</h3><ul><li>No ads, no subscription, no account</li><li>No tracking: your favorites stay on your devices</li><li>An optional tip jar helps keep it going</li></ul></div>
       <div class="card"><h3>Every station credited</h3><ul><li>Each station is run by people who love this music</li><li>Every one gets its own screen with a link to support it</li></ul></div>
     </div>
+
+    <section class="bottom-cta" aria-label="Download Spriteamp">
+      <h2 class="section">Ready to tune in?</h2>
+      <p class="badge"><a href="https://apps.apple.com/app/spriteamp/id6844296585"><img src="/img/app-store-badge.svg" alt="Download on the Apple App Store" width="180" height="60"></a></p>
+      <p class="small android-notify">On Android? <a href="mailto:help@jeremymetzler.com?subject=Tell%20me%20when%20Spriteamp%20launches%20on%20Android">Email me when Android launches</a></p>
+    </section>
 
     <section class="operators" id="stations">
       <div class="card">
@@ -198,5 +296,44 @@
       <p class="small">This page has no cookies, analytics or tracking scripts.</p>
     </footer>
   </main>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Image preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">Close</button>
+      </div>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var dialog = document.getElementById('lightbox');
+      var img = document.getElementById('lightbox-img');
+      var caption = document.getElementById('lightbox-caption');
+      var closeBtn = document.getElementById('lightbox-close');
+      if (!dialog || !img || typeof dialog.showModal !== 'function') return;
+
+      document.querySelectorAll('.zoom-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          img.src = btn.getAttribute('data-zoom-src') || '';
+          img.alt = btn.getAttribute('data-zoom-alt') || '';
+          caption.textContent = btn.getAttribute('data-zoom-caption') || '';
+          dialog.showModal();
+        });
+      });
+
+      closeBtn.addEventListener('click', function () {
+        dialog.close();
+      });
+
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) {
+          dialog.close();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
